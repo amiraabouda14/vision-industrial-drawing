@@ -1,0 +1,47 @@
+# Model Configuration
+
+model:
+  # CLIP Vision Encoder settings
+  clip_version: "openai/clip-vit-base-patch32"
+  
+  # Donut Document Processor settings
+  donut_model: "naver-clova-ix/donut-base"
+  
+  # Fusion layer settings
+  hidden_dim: 512
+  num_layers: 3
+  dropout: 0.1
+  
+  # Output settings
+  num_classes: 100
+  output_dim: 256
+
+training:
+  # Training hyperparameters
+  batch_size: 32
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  epochs: 50
+  warmup_steps: 1000
+  max_grad_norm: 1.0
+  
+  # Scheduler settings
+  scheduler: "cosine"
+  num_cycles: 3
+  
+  # Logging
+  log_interval: 100
+  eval_interval: 500
+
+data:
+  # Image settings
+  img_size: 224
+  img_channels: 3
+  
+  # Data loading
+  num_workers: 4
+  pin_memory: true
+  
+  # Augmentation
+  use_augmentation: true
+  augmentation_prob: 0.5

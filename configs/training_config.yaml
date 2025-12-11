@@ -1,0 +1,47 @@
+# Training Configuration
+
+# Paths
+data_dir: "./data/processed"
+output_dir: "./checkpoints"
+log_dir: "./logs"
+
+# Training settings
+device: "cuda"
+mixed_precision: true
+distributed: false
+num_gpus: 1
+
+# Optimization
+optimizer: "AdamW"
+learning_rate: 1.0e-4
+betas: [0.9, 0.999]
+eps: 1.0e-8
+weight_decay: 1.0e-5
+max_grad_norm: 1.0
+
+# Scheduling
+scheduler: "cosine_with_warmup"
+num_warmup_steps: 1000
+num_training_steps: 100000
+
+# Training loop
+batch_size: 32
+num_epochs: 50
+gradient_accumulation_steps: 1
+eval_steps: 500
+save_steps: 1000
+early_stopping_patience: 5
+
+# Loss weights
+loss_weights:
+  reconstruction: 1.0
+  contrastive: 0.5
+  layout: 0.3
+
+# Validation
+validation_split: 0.1
+num_validation_samples: 5000
+
+# Checkpointing
+save_best: true
+resume_from_checkpoint: null
